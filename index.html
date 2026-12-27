@@ -33,6 +33,7 @@ header p{font-size:clamp(19px,2vw,24px);max-width:33em;margin:14px auto 22px;pad
 header small{display:block;margin-top:12px;font-size:15px;font-weight:700}
 .capa{display:block;width:100%;height:clamp(330px,46vw,680px);object-fit:cover;object-position:60% 100%;margin-top:clamp(-120px,-7vw,-40px);-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
 header>*:not(.capa){position:relative;z-index:1}
+#video{background:var(--ink);padding-block:clamp(28px,4vw,60px)}#video video{display:block;width:100%;height:auto;max-width:1180px;margin:auto;aspect-ratio:16/9;background:#160a24;border-radius:clamp(16px,2.4vw,30px)}
 #jogo{background:var(--grama)}
 .telas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:44px}
 .telas img{border:8px solid var(--ink);border-radius:34px;width:100%;max-width:330px;margin:0 auto 20px}
@@ -66,7 +67,7 @@ footer{background:var(--ink);color:#fff;font-size:15px}footer .in{display:flex;f
 </style>
 </head>
 <body>
-<nav><b><img src="img/icone.png" alt="" width="44" height="44">Ninhalto</b><a href="#jogo">O jogo</a><a href="#dragoes">Dragões</a><a href="#online">Online</a><a href="#instalar">Instalar</a><a class="bt" href="#instalar">Baixar</a></nav>
+<nav><b><img src="img/icone.png" alt="" width="44" height="44">Ninhalto</b><a href="#video">Trailer</a><a href="#jogo">O jogo</a><a href="#dragoes">Dragões</a><a href="#online">Online</a><a href="#instalar">Instalar</a><a class="bt" href="#instalar">Baixar</a></nav>
 <header>
   <h1>Ninhalto</h1>
   <p>Crie 130 dragões em ilhas flutuantes, cruze espécies e leve o seu time para a arena.</p>
@@ -75,6 +76,7 @@ footer{background:var(--ink);color:#fff;font-size:15px}footer .in{display:flex;f
   <picture><source media="(max-width:700px)" srcset="img/ventos-m.webp"><img class="capa" src="img/ventos.webp" width="1800" height="840" alt="Dragão azul de asas coloridas numa ilha cheia de cata-ventos"></picture>
 </header>
 <main>
+<section class="band" id="video"><video controls playsinline preload="none" poster="img/video.jpg" width="1280" height="720" aria-label="Trailer de Ninhalto, com narração e legendas na tela"><source src="video/ninhalto.mp4" type="video/mp4"><a href="video/ninhalto.mp4">Assistir ao trailer</a></video></section>
 <section class="band" id="jogo"><div class="in">
   <h2>Sua ilha, seus dragões, suas batalhas</h2>
   <div class="telas">
