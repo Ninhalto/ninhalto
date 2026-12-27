@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Ninhalto</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Ninhalto: crie, cruze e lute com 130 dragões em ilhas flutuantes. Jogo para Android em português.">
+<meta name="description" content="Ninhalto: crie, cruze e lute com 130 dragões em ilhas flutuantes. Jogo em português para Android, com versão de teste para iPhone.">
 <meta property="og:title" content="Ninhalto">
 <meta property="og:description" content="Crie, cruze e lute com 130 dragões em ilhas flutuantes.">
 <meta property="og:image" content="img/ventos-m.webp">
@@ -55,6 +55,9 @@ header>*:not(.capa){position:relative;z-index:1}
 ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:22px}
 ol li{counter-increment:n;display:grid;grid-template-columns:56px 1fr;gap:18px}
 ol li::before{content:counter(n);font:800 30px/56px Baloo,sans-serif;text-align:center;background:var(--ink);color:#fff;border-radius:50%;height:56px}
+.abas{display:flex;gap:10px;margin-top:26px;background:var(--ink);border-radius:26px;padding:8px;width:fit-content;max-width:100%}
+.abas button{min-height:54px;padding:4px clamp(18px,4vw,34px) 6px;border:0;border-radius:20px;background:none;color:#fff;font:800 clamp(19px,2.4vw,23px)/1.1 Baloo,sans-serif;cursor:pointer}
+.abas button[aria-selected=true]{background:var(--creme);color:var(--ink)}[role=tabpanel][hidden]{display:none}
 .ficha{background:var(--creme);border-radius:34px;padding:clamp(22px,3vw,38px)}
 .ficha dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:0 0 24px}.ficha dt{font-weight:800}.ficha dd{margin:0;text-align:right}
 .ficha .bt{width:100%}.ficha details{margin-top:18px;font-size:15px}.ficha summary{cursor:pointer;font-weight:800;min-height:44px;align-content:center}.ficha code{overflow-wrap:anywhere;font-size:14px}
@@ -71,8 +74,8 @@ footer{background:var(--ink);color:#fff;font-size:15px}footer .in{display:flex;f
 <header>
   <h1>Ninhalto</h1>
   <p>Crie 130 dragões em ilhas flutuantes, cruze espécies e leve o seu time para a arena.</p>
-  <a class="bt" data-apk href="#instalar">Baixar para Android</a>
-  <small>Versão de teste <span data-v="versao"></span>, em português</small>
+  <a class="bt" data-apk data-topo href="#instalar">Baixar para Android</a>
+  <small>Versão de teste <span data-v="versao"></span>, em português. Tem iPhone? <a href="#instalar" data-ios>Veja como jogar</a></small>
   <picture><source media="(max-width:700px)" srcset="img/ventos-m.webp"><img class="capa" src="img/ventos.webp" width="1800" height="840" alt="Dragão azul de asas coloridas numa ilha cheia de cata-ventos"></picture>
 </header>
 <main>
@@ -101,8 +104,9 @@ footer{background:var(--ink);color:#fff;font-size:15px}footer .in{display:flex;f
   </dl>
 </div></div></section>
 <section class="band" id="instalar"><div class="in">
-  <h2>Como instalar no Android</h2>
-  <div class="duas">
+  <h2>Como jogar</h2>
+  <div class="abas" role="tablist" aria-label="Seu aparelho"><button role="tab" id="aba-android" aria-controls="android" aria-selected="true">Android</button><button role="tab" id="aba-ios" aria-controls="ios" aria-selected="false" tabindex="-1">Apple iOS</button></div>
+  <div class="duas" id="android" role="tabpanel" aria-labelledby="aba-android">
     <ol>
       <li><div><h3>Baixe o arquivo</h3><p>O jogo é grande. Use o Wi-Fi e deixe pelo menos 2 GB livres no aparelho.</p></div></li>
       <li><div><h3>Abra o arquivo baixado</h3><p>O Android pergunta se o navegador pode instalar aplicativos. Permita só para ele e volte.</p></div></li>
@@ -113,6 +117,17 @@ footer{background:var(--ink);color:#fff;font-size:15px}footer .in{display:flex;f
       <dl><dt>Versão</dt><dd data-v="versao"></dd><dt>Tamanho</dt><dd data-v="tamanho"></dd><dt>Sistema</dt><dd>Android 7 ou mais novo, 64 bits</dd><dt>Permissões</dt><dd>Internet e vibração</dd><dt>Conexão</dt><dd>Só para a parte online e as atualizações</dd></dl>
       <a class="bt" data-apk href="#instalar">Baixar o APK</a>
       <details><summary>Conferir o arquivo (SHA-256)</summary><code data-v="sha256"></code></details>
+    </div>
+  </div>
+  <div class="duas" id="ios" role="tabpanel" aria-labelledby="aba-ios" hidden>
+    <ol>
+      <li><div><h3>Abra no Safari</h3><p>No iPhone o jogo roda direto no navegador, sem instalar nada. Use o Wi-Fi: a primeira abertura baixa o jogo e pode demorar.</p></div></li>
+      <li><div><h3>Ponha na Tela de Início</h3><p>Na página do jogo, toque em Compartilhar e depois em Adicionar à Tela de Início. Faça isso antes de começar, porque o progresso do ícone é separado do progresso do Safari.</p></div></li>
+      <li><div><h3>Conte como ficou</h3><p>No alto da tela aparecem a velocidade e a memória. Tire uma foto da tela durante uma batalha e mande para quem passou o link.</p></div></li>
+    </ol>
+    <div class="ficha">
+      <dl><dt>Versão</dt><dd>Primeiro teste</dd><dt>Tamanho</dt><dd data-v="iosTamanho"></dd><dt>Tem</dt><dd>Ilha, primeira região da aventura e 16 dragões</dd><dt>Ainda não tem</dt><dd>Login, arena online, amigos e os outros dragões</dd><dt>Progresso</dt><dd>Fica só neste aparelho. Limpar os dados do Safari apaga</dd></dl>
+      <a class="bt" href="iphone/">Jogar no iPhone</a>
     </div>
   </div>
 </div></section>
@@ -128,8 +143,13 @@ els.innerHTML=Object.keys(N).map(k=>`<button data-k="${k}"><img src="img/el_${k}
 const ver=k=>{for(const b of els.children)b.setAttribute('aria-pressed',b.dataset.k===k);lista.style.setProperty('--c',N[k][1]);lista.innerHTML=D[k].map(d=>`<article><img src="img/${d[0]}.webp" alt="" width="256" height="256"><h3>${d[1]}</h3><span>${R[d[2]]}</span><p>${d[3]}</p></article>`).join('')};
 els.onclick=e=>{const b=e.target.closest('button');if(b)ver(b.dataset.k)};ver('sombra');
 const C=window.NINHALTO||{};
+const abas=[...document.querySelectorAll('[role=tab]')],abre=b=>abas.forEach(x=>{const s=x===b;x.setAttribute('aria-selected',s);x.tabIndex=s?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!s});
+abas.forEach((b,i)=>{b.onclick=()=>abre(b);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=abas[1-i];abre(n);n.focus()}}});
+document.querySelector('[data-ios]').addEventListener('click',()=>abre(abas[1]));
+const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(apple){abre(abas[1]);const t=document.querySelector('[data-topo]');t.removeAttribute('data-apk');t.textContent='Jogar no iPhone'}
 document.querySelectorAll('[data-v]').forEach(x=>x.textContent=C[x.dataset.v]||'');
-if(!C.sha256)document.querySelector('.ficha details').remove();
+if(!C.sha256)document.querySelector('#android details').remove();
 document.querySelectorAll('[data-apk]').forEach(a=>{if(C.apk){a.href=C.apk;a.setAttribute('download','')}else{a.textContent='Download em breve';a.classList.add('off');a.removeAttribute('href')}});
 }
 </script>
