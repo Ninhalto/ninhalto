@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Privacidade | Ninhalto</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icone.png">
+<style>
+@font-face{font-family:Baloo;src:url(fontes/Baloo2.ttf);font-weight:400 800;font-display:swap}
+@font-face{font-family:Nunito;src:url(fontes/Nunito.ttf);font-weight:200 1000;font-display:swap}
+body{margin:0;background:#fff6df;color:#2d1a4a;font:600 18px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:28px 20px 72px}
+h1,h2{font-family:Baloo,sans-serif;line-height:1.1;margin:1.6em 0 .4em}h1{font-size:44px;margin-top:.6em}h2{font-size:27px}
+p,ul{margin:0 0 .8em}li{margin:.3em 0}a{color:#a3281a}
+.v{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800}.v img{border-radius:10px}
+</style>
+</head>
+<body><main>
+<a class="v" href="./"><img src="img/icone.png" alt="" width="40" height="40">Voltar para o Ninhalto</a>
+<h1>Privacidade</h1>
+<p>Vale para a versão de teste. Atualizado em 27 de dezembro de 2026.</p>
+<p>Você pode jogar sem conta. O jogo não tem anúncios nem rastreadores, e as compras com dinheiro estão desligadas. Não pedimos nome real, e-mail, telefone ou localização.</p>
+<h2>O que o servidor guarda se você criar uma conta</h2>
+<ul>
+<li>Seu nick e um resumo criptografado da senha. A senha em si não é guardada.</li>
+<li>Troféus, vitórias, derrotas, amigos, clã e pontos.</li>
+<li>O desenho da sua ilha e do seu boneco, para as visitas.</li>
+<li>Uma cópia do seu progresso, para abrir em outro aparelho.</li>
+<li>A data em que a conta foi criada e a do último acesso.</li>
+</ul>
+<p>O jogo não registra o seu endereço IP. Os serviços por onde a conexão passa, como a Cloudflare, e o GitHub, que hospeda este site e o download, podem registrar esse dado pelas regras deles.</p>
+<h2>O que outras pessoas veem</h2>
+<p>Seu nick, troféus, clã, dragões usados e boneco. Quem visita você também vê a sua ilha, e dá para fechar as visitas dentro do jogo. Não use seu nome completo como nick. O jogo não tem conversa por texto ou voz.</p>
+<h2>Apagar a conta</h2>
+<p>No jogo, abra a Arena, toque no botão de ajustes e escolha "Apagar conta". A conta e a cópia do progresso saem do servidor na hora. Cópias de segurança antigas podem demorar mais. O progresso do aparelho continua com você até desinstalar o jogo.</p>
+<h2>Contato</h2>
+<p id="ct">O canal de contato será publicado aqui junto com o download.</p>
+</main>
+<script src="config.js"></script>
+<script>
+if (NINHALTO.contato) document.getElementById("ct").innerHTML = 'Escreva em <a href="' + NINHALTO.contato + '">nossa página de mensagens no GitHub</a>. Ela é pública: não coloque senha nem dados pessoais.';
+</script>
+</body></html>
