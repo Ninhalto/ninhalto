@@ -4,7 +4,7 @@ window.NINHALTO = {
   apk: "",
   versao: "1.22.0",
   tamanho: "724 MB",
-  iosTamanho: "134 MB",
+  iosTamanho: "Cerca de 45 MB. O resto vem aos poucos",
   sha256: "51d8f62e20c5fd50c28aca8436173f92852da5e3934e044f7497b1a14310fcd2",
   contato: ""
 };
