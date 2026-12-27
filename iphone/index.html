@@ -92,10 +92,10 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<script>(function(){var f=window.fetch,P=1;window.fetch=function(u,o){var s=String(u&&u.url||u);if(!/(^|\/)index\.pck$/.test(s))return f.apply(this,arguments);return Promise.all(Array.from({length:P},function(_,i){return f(s+'.'+i+'?v=f1071d958f',o)})).then(function(r){r.forEach(function(x){if(!x.ok)throw new Error('Falha ao baixar o jogo')});var i=0,d=r[0].body.getReader();return new Response(new ReadableStream({pull:function(c){return d.read().then(function n(v){if(!v.done){c.enqueue(v.value);return}if(++i<P){d=r[i].body.getReader();return d.read().then(n)}c.close()})}}),{status:200,headers:{'Content-Type':'application/octet-stream'}})})}})()</script>
-<script>window.NP={v:"f1071d958f",m:{},f:new Set(),u:function(n){return"p/"+n+".pck?v="+this.v},
+<script>(function(){var f=window.fetch,P=1;window.fetch=function(u,o){var s=String(u&&u.url||u);if(!/(^|\/)index\.pck$/.test(s))return f.apply(this,arguments);return Promise.all(Array.from({length:P},function(_,i){return f(s+'.'+i+'?v=841fda2bce',o)})).then(function(r){r.forEach(function(x){if(!x.ok)throw new Error('Falha ao baixar o jogo')});var i=0,d=r[0].body.getReader();return new Response(new ReadableStream({pull:function(c){return d.read().then(function n(v){if(!v.done){c.enqueue(v.value);return}if(++i<P){d=r[i].body.getReader();return d.read().then(n)}c.close()})}}),{status:200,headers:{'Content-Type':'application/octet-stream'}})})}})()</script>
+<script>window.NP={v:"bfe7f848b7",m:{},s:[],f:new Set(),u:function(n){return"p/"+n+".pck?v="+this.v},
 tem:function(n){return !!this.m[n]},falta:function(){return this.f.size},
-pega:function(n){var b=this.m[n];if(b){delete this.m[n];return b}try{var x=new XMLHttpRequest();x.open("GET",this.u(n),false);x.overrideMimeType("text/plain; charset=x-user-defined");x.send();if(x.status!==200)return null;var s=x.responseText,a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a}catch(e){return null}},
+pega:function(n){var b=this.m[n];if(b){delete this.m[n];return b}if(this.s.length<400)this.s.push(n);try{var x=new XMLHttpRequest();x.open("GET",this.u(n),false);x.overrideMimeType("text/plain; charset=x-user-defined");x.send();if(x.status!==200)return null;var s=x.responseText,a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a}catch(e){return null}},
 adianta:function(l){var t=this,q=l.filter(function(n){return!t.m[n]&&!t.f.has(n)});q.forEach(function(n){t.f.add(n)});function um(){var n=q.shift();if(!n)return;fetch(t.u(n),{cache:"force-cache"}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){t.m[n]=new Uint8Array(b)}).catch(function(){}).then(function(){t.f.delete(n);um()})}for(var i=0;i<6;i++)um()}};
 (function(){function g(r){try{var e=(r.instance||r).exports;for(var k in e)if(e[k] instanceof WebAssembly.Memory)window.__mem=e[k]}catch(x){}return r}var a=WebAssembly.instantiate,b=WebAssembly.instantiateStreaming;WebAssembly.instantiate=function(){return a.apply(this,arguments).then(g)};if(b)WebAssembly.instantiateStreaming=function(){return b.apply(this,arguments).then(g)}})();</script>
 	</head>
@@ -117,7 +117,7 @@ adianta:function(l){var t=this,q=l.filter(function(n){return!t.m[n]&&!t.f.has(n)
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":36097956,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":36099876,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
