@@ -2,9 +2,9 @@
 // Para usar outro lugar, escreva o endereço completo em "apk". Aberto no computador e sem endereço, o botão mostra "Download em breve".
 window.NINHALTO = {
   apk: "",
-  versao: "1.21.1",
+  versao: "1.22.0",
   tamanho: "724 MB",
-  sha256: "581feb043138aee0bdc7187cadc96af520a190a3bd7a95eb251d3fae9e7be702",
+  sha256: "51d8f62e20c5fd50c28aca8436173f92852da5e3934e044f7497b1a14310fcd2",
   contato: ""
 };
 {
