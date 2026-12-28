@@ -221,6 +221,7 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<script>/* visita */(function(){var n=performance.getEntriesByType('navigation')[0];if(location.hostname!=='ninhalto.github.io'||navigator.webdriver||(n&&n.type!=='navigate'))return;fetch('../servidor.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var w=new WebSocket(j.servidor);w.onopen=function(){w.send(JSON.stringify({t:'visita',o:'jogar'}))};w.onmessage=function(){w.close()};setTimeout(function(){w.close()},8000)}).catch(function(){})})()</script>
+</body>
 </html>
 

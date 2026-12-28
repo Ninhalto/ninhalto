@@ -151,7 +151,13 @@ if(apple){abre(abas[1]);const t=document.querySelector('[data-topo]');t.removeAt
 document.querySelectorAll('[data-v]').forEach(x=>x.textContent=C[x.dataset.v]||'');
 if(!C.sha256)document.querySelector('#android details').remove();
 document.querySelectorAll('[data-apk]').forEach(a=>{if(C.apk){a.href=C.apk;a.setAttribute('download','')}else{a.textContent='Download em breve';a.classList.add('off');a.removeAttribute('href')}});
+// Contador de visitas: manda só "abriu", "baixou" ou "jogou" para o nosso servidor. Sem cookies e sem nada sobre a pessoa.
+if(location.hostname==='ninhalto.github.io'&&!navigator.webdriver){
+const conta=o=>fetch('servidor.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const w=new WebSocket(j.servidor);w.onopen=()=>w.send(JSON.stringify({t:'visita',o}));w.onmessage=()=>w.close();setTimeout(()=>w.close(),8000)}).catch(()=>{});
+const nav=performance.getEntriesByType('navigation')[0];
+if(!nav||nav.type==='navigate')conta(apple?'site_iphone':/Android/.test(navigator.userAgent)?'site_android':'site_pc');
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hasAttribute('data-apk')&&a.href)conta('baixar')});
+}
 }
 </script>
-</body>
 </html>
