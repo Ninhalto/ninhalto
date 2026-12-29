@@ -25,7 +25,7 @@ nav b{font:800 26px/1 Baloo,sans-serif;display:flex;align-items:center;gap:10px;
 nav a:not(.bt){text-decoration:none;padding:10px 0;font-weight:800}nav a:not(.bt):hover{text-decoration:underline;text-underline-offset:6px}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:8px 34px 12px;border:0;border-radius:22px;background:var(--coral);color:#fff;font:800 24px/1.1 Baloo,sans-serif;text-decoration:none;box-shadow:inset 0 -7px 0 #0003;transition:translate .15s}
 .bt:hover{translate:0 -2px}.bt:active{translate:0 2px}nav .bt{min-height:44px;font-size:18px;padding:4px 20px 8px;border-radius:16px}
-.bt.off{background:#6d5a86;cursor:default;translate:none}
+.bt[hidden]{display:none}.bt.off{background:#6d5a86;cursor:default;translate:none}
 :focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 header{text-align:center;padding-top:clamp(28px,4vw,52px);background:linear-gradient(#7fbcf3,var(--ceu) 60%);position:relative}
 header h1{font-size:clamp(72px,13vw,168px);line-height:.9;color:#fff;-webkit-text-stroke:clamp(10px,1.5vw,18px) var(--ink);paint-order:stroke fill}
@@ -81,6 +81,7 @@ footer{background:var(--ink);color:#fff;font-size:15px}footer .in{display:flex;f
 <header>
   <h1>Ninhalto</h1>
   <p>Crie 130 dragões em ilhas flutuantes, cruze espécies e leve o seu time para a arena.</p>
+  <a class="bt" data-jogar href="jogar/" hidden>Jogar agora</a>
   <a class="bt" data-apk data-topo href="#instalar">Baixar para Android</a>
   <small>Versão de teste <span data-v="versao"></span>, em português. Tem iPhone? <a href="#instalar" data-ios>Veja como jogar</a></small>
   <picture><source media="(max-width:700px)" srcset="img/ventos-m.webp"><img class="capa" src="img/ventos.webp" width="1800" height="840" alt="Dragão azul de asas coloridas numa ilha cheia de cata-ventos"></picture>
@@ -112,7 +113,7 @@ footer{background:var(--ink);color:#fff;font-size:15px}footer .in{display:flex;f
 </div></div></section>
 <section class="band" id="instalar"><div class="in">
   <h2>Como jogar</h2>
-  <div class="abas" role="tablist" aria-label="Seu aparelho"><button role="tab" id="aba-android" aria-controls="android" aria-selected="true">Android</button><button role="tab" id="aba-ios" aria-controls="ios" aria-selected="false" tabindex="-1">Apple iOS</button></div>
+  <div class="abas" role="tablist" aria-label="Seu aparelho"><button role="tab" id="aba-android" aria-controls="android" aria-selected="true">Android</button><button role="tab" id="aba-ios" aria-controls="ios" aria-selected="false" tabindex="-1">Apple iOS</button><button role="tab" id="aba-pc" aria-controls="pc" aria-selected="false" tabindex="-1">Computador</button></div>
   <div class="duas" id="android" role="tabpanel" aria-labelledby="aba-android">
     <ol>
       <li><div><h3>Baixe o arquivo</h3><p>O jogo é grande. Use o Wi-Fi e deixe pelo menos 2 GB livres no aparelho.</p></div></li>
@@ -135,6 +136,17 @@ footer{background:var(--ink);color:#fff;font-size:15px}footer .in{display:flex;f
     <div class="ficha">
       <dl><dt>Versão</dt><dd><span data-v="versao"></span>, em teste no iPhone</dd><dt>Para abrir</dt><dd data-v="iosTamanho"></dd><dt>Sistema</dt><dd>iPhone com Safari atualizado</dd><dt>Conexão</dt><dd>Precisa de internet</dd><dt>Login e arena</dt><dd>Os mesmos do Android</dd></dl>
       <a class="bt" href="iphone/">Jogar no iPhone</a>
+    </div>
+  </div>
+  <div class="duas" id="pc" role="tabpanel" aria-labelledby="aba-pc" hidden>
+    <ol>
+      <li><div><h3>Clique em Jogar agora</h3><p>O jogo abre no navegador, sem instalar nada. Dragões e cenários novos são baixados enquanto você joga.</p></div></li>
+      <li><div><h3>Use o mouse como o dedo</h3><p>Clique para tocar e arraste para rolar as telas. Se quiser, abra em tela cheia.</p></div></li>
+      <li><div><h3>Crie o seu login</h3><p>O progresso fica guardado neste navegador. Com o login, dá para salvar uma cópia no servidor e abrir no celular.</p></div></li>
+    </ol>
+    <div class="ficha">
+      <dl><dt>Versão</dt><dd><span data-v="versao"></span>, no navegador</dd><dt>Para abrir</dt><dd data-v="iosTamanho"></dd><dt>Navegador</dt><dd>Chrome ou Edge atualizado</dd><dt>Conexão</dt><dd>Precisa de internet</dd><dt>Login e arena</dt><dd>Os mesmos do Android</dd></dl>
+      <a class="bt" href="jogar/">Jogar agora</a>
     </div>
   </div>
 </div></section>
@@ -166,10 +178,11 @@ const ver=k=>{for(const b of els.children)b.setAttribute('aria-pressed',b.datase
 els.onclick=e=>{const b=e.target.closest('button');if(b)ver(b.dataset.k)};ver('sombra');
 const C=window.NINHALTO||{};
 const abas=[...document.querySelectorAll('[role=tab]')],abre=b=>abas.forEach(x=>{const s=x===b;x.setAttribute('aria-selected',s);x.tabIndex=s?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!s});
-abas.forEach((b,i)=>{b.onclick=()=>abre(b);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=abas[1-i];abre(n);n.focus()}}});
+abas.forEach((b,i)=>{b.onclick=()=>abre(b);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=abas[(i+(e.key==='ArrowRight'?1:abas.length-1))%abas.length];abre(n);n.focus()}}});
 document.querySelector('[data-ios]').addEventListener('click',()=>abre(abas[1]));
 const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(apple){abre(abas[1]);const t=document.querySelector('[data-topo]');t.removeAttribute('data-apk');t.textContent='Jogar no iPhone'}
+else if(!/Android|Mobile/.test(navigator.userAgent)){abre(abas[2]);document.querySelector('[data-jogar]').hidden=false}
 document.querySelectorAll('[data-v]').forEach(x=>x.textContent=C[x.dataset.v]||'');
 if(!C.sha256)document.querySelector('#android details').remove();
 document.querySelectorAll('[data-apk]').forEach(a=>{if(C.apk){a.href=C.apk;a.setAttribute('download','')}else{a.textContent='Download em breve';a.classList.add('off');a.removeAttribute('href')}});

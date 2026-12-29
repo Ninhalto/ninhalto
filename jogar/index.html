@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jogar Ninhalto</title><meta name="description" content="Jogue Ninhalto no navegador, sem instalar."><link rel="icon" href="../img/icone.png"><style>
+@font-face{font-family:Baloo;src:url(../fontes/Baloo2.ttf);font-weight:400 800;font-display:swap}@font-face{font-family:Nunito;src:url(../fontes/Nunito.ttf);font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;background:#1c0f31 url(../img/ventos.webp) center/cover;color:#fff6df;font:700 17px/1.45 Nunito,system-ui,sans-serif}
+#palco{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,64px)}
+iframe{border:0;display:block;background:#3b2347;height:100dvh;width:100vw}aside{display:none}
+@media(min-aspect-ratio:3/4){iframe{width:calc(100dvh*9/16)}}
+@media(min-aspect-ratio:5/4) and (min-width:900px){aside{display:block;width:290px;background:#1c0f31;border-radius:26px;padding:24px 24px 26px}iframe{height:calc(100dvh - 24px);width:calc((100dvh - 24px)*9/16);border-radius:22px}}
+h1{font:800 40px/1 Baloo,sans-serif;margin:0 0 10px}p{margin:0 0 14px}
+button,a.b{display:block;width:100%;border:0;cursor:pointer;font:800 19px/1.2 Baloo,sans-serif;text-align:center;text-decoration:none;color:#1c0f31;background:#ffc02e;border-radius:16px;padding:13px 16px;margin-top:10px}a.b{background:#fff6df}button:focus-visible,a.b:focus-visible{outline:4px solid #8fd14a;outline-offset:2px}
+</style></head><body><div id="palco"><iframe id="j" src="../iphone/" title="Jogo Ninhalto" allow="autoplay; fullscreen; clipboard-write"></iframe>
+<aside><h1>Ninhalto</h1><p>Clique e arraste com o mouse, como se fosse o dedo na tela.</p><p>O progresso fica neste navegador. Crie o seu login no jogo para salvar uma cópia no servidor.</p><button id="cheia" type="button">Tela cheia</button><a class="b" href="../">Voltar ao site</a></aside></div>
+<script>const j=document.getElementById('j'),c=document.getElementById('cheia');if(!document.fullscreenEnabled)c.remove();c.onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();j.focus()};document.onfullscreenchange=()=>{c.textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia'};j.onload=()=>j.focus()</script></body></html>
